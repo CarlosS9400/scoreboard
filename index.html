@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basketball Scoreboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.cdnfonts.com/css/seven-segment" rel="stylesheet">
+             <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">   
+</head>
+<body>
+    <header>
+            <h1>Welcome to My Basketball Scoreboard</h1>
+    </header>
+    <main>
+        <section id="scoreboard">
+            <div class="teams-row">
+                <div class="team" id="team-a">
+                    <h2>Home</h2>
+                    <p class="score" id="score-a">0</p>
+                    <div class="button-row">
+                        <button onclick="incrementScore('a', 1)">+1 Point</button>
+                        <button onclick="incrementScore('a', 2)">+2 Points</button>
+                        <button onclick="incrementScore('a', 3)">+3 Points</button>
+                    </div>
+                </div>
+                <div class="team" id="team-b">
+                    <h2>Guest</h2>
+                    <p class="score" id="score-b">0</p>
+                    <div class="button-row">
+                        <button onclick="incrementScore('b', 1)">+1 Point</button>
+                        <button onclick="incrementScore('b', 2)">+2 Points</button>
+                        <button onclick="incrementScore('b', 3)">+3 Points</button>
+                    </div>
+                </div>
+            </div>
+            <button id="reset-button" onclick="resetScores()">Reset Scores</button>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Basketball Scoreboard</p>
+    </footer>
+    
+<script src="script.js"></script>
+</body>
+</html>

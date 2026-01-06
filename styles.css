@@ -1,0 +1,284 @@
+/* ==============================================
+   Basic CSS Reset
+   Purpose: Normalize default browser styles across different browsers
+   Eliminates inconsistent margins, paddings, and box sizing by default
+============================================== */
+* {
+    margin: 0; /* Remove default margin on all elements */
+    padding: 0; /* Remove default padding on all elements */
+    box-sizing: border-box; /* Ensure element's total width/height includes padding/border (not just content) */
+    font-size: 16px; /* Set a base font size for all elements */
+    /* border: 1px solid #444444; */ /* Debugging border (commented out) - useful for visualizing element layout during development */
+}
+
+/* ==============================================
+   Body Styles
+   Purpose: Set global styles for the entire page body
+   Defines font, background, text color, and page layout structure
+============================================== */
+body {
+    /* Set the primary font family (Roboto) with a sans-serif fallback for compatibility */
+    font-family: "Roboto", sans-serif;
+    /* Set bold font weight (900 = black weight) for all body text by default */
+    font-weight: 900;
+    /* Set a dark gray background color for the page */
+    background-color: #333333;
+    /* Set white text color for contrast against the dark background */
+    color: #ffffff;
+    /* Enable Flexbox layout for the body - used to manage header/main/footer positioning */
+    display: flex;
+    /* Stack flex items (header, main, footer) vertically (top to bottom) */
+    flex-direction: column;
+    /* Ensure the body takes up at least the full height of the viewport (prevents footer from floating mid-page) */
+    min-height: 100vh;
+}
+
+/* ==============================================
+   Header Styles
+   Purpose: Style the page header (contains the main title)
+   Controls positioning and spacing of the header content
+============================================== */
+header {
+    /* Center-align all text/content within the header (e.g., the h1 title) */
+    text-align: center;
+    /* Add top margin to push the header down from the top of the viewport (visual spacing) */
+    margin-top: 30px;
+    /* Add bottom margin to create space between the header and the main content below */
+    margin-bottom: 10px;
+}
+
+/* ==============================================
+   Main Title (h1) Styles
+   Purpose: Style the primary page title with a gradient text effect
+   Creates a visually striking title for the scoreboard application
+============================================== */
+h1 {
+    /* Create a 45-degree linear gradient background (blue to green) for the text */
+    background: linear-gradient(45deg, #1148de, rgb(14, 232, 10));
+    /* Webkit prefix (for Chrome/Safari) to clip the background to the text shape only */
+    -webkit-background-clip: text;
+    /* Standard property to clip the background to the text (hides background outside text) */
+    background-clip: text;
+    /* Make the default text color transparent to reveal the clipped gradient background */
+    color: transparent;
+    /* Remove any default text shadow to keep the gradient effect clean */
+    text-shadow: none;
+    /* Set the title font size to 2rem (relative to base 16px = 32px) for emphasis */
+    font-size: 3rem;
+    letter-spacing: 2px;;
+}
+
+/* ==============================================
+   Main Content Styles
+   Purpose: Style the main content area (contains the scoreboard)
+   Controls layout and spacing for the core functionality of the app
+============================================== */
+main {
+    /* Allow the main content to grow and fill available space (pushes footer to bottom of page) */
+    flex: 1;
+    /* Enable Flexbox for the main content to align the scoreboard */
+    display: flex;
+    /* Stack main content items vertically */
+    flex-direction: column;
+    /* Align items to the top of the flex container (alternative to 'flex-start' for clarity) */
+    justify-content: top;
+    /* Horizontally center all content within the main area (centers the scoreboard) */
+    align-items: center;
+}
+
+/* ==============================================
+   Scoreboard Container Styles
+   Purpose: Style the main scoreboard wrapper (contains both teams and controls)
+   Manages the layout and spacing of scoreboard elements
+============================================== */
+#scoreboard {
+    /* Enable Flexbox for the scoreboard to stack teams and reset button vertically */
+    display: flex;
+    flex-direction: column;
+    /* Horizontally center all content within the scoreboard (teams, buttons) */
+    align-items: center;
+    /* Add consistent spacing (20px) between flex items (teams row, reset button) */
+    gap: 20px;
+    padding: 20px;
+    margin: 20px;
+    background-color: gray;
+    border-radius: 10px;
+}
+
+/* ==============================================
+   Teams Row Styles
+   Purpose: Style the container that holds the two team scorecards
+   Controls the horizontal layout and width of the team scorecards
+============================================== */
+.teams-row {
+    /* Enable Flexbox to position the two team scorecards side by side */
+    display: flex;
+    /* Distribute space evenly around the team scorecards (pushes them to left/right with space in between) */
+    justify-content: space-around;
+    /* Make the teams row take up 100% of the available width (ensures even spacing) */
+    width: 100%;
+}
+
+/* ==============================================
+   Individual Team Scorecard Styles
+   Purpose: Style each team's score display card
+   Creates a visually distinct card for each team with padding, borders, and shadows
+============================================== */
+.team {
+    /* Set a dark gray background for the team card (darker than page background for contrast) */
+    background-color: #1e1e1e;
+    /* Add a medium gray border around the team card for definition */
+    border: 2px solid #444444;
+    /* Round the corners of the team card (10px radius for soft edges) */
+    border-radius: 10px;
+    /* Add internal padding to space out content inside the team card (team name, score, buttons) */
+    padding: 20px;
+    /* Make each team card take up 45% of the teams row width (leaves 10% for spacing between cards) */
+    width: 45%;
+    /* Center-align all content within the team card (team name, score, buttons) */
+    text-align: center;
+    /* Add a subtle drop shadow to the card for a 3D/elevated effect (dark, semi-transparent) */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+}
+
+/* ==============================================
+   Team Title (h2) Styles
+   Purpose: Style the team name heading within each team scorecard
+   Controls spacing and font size for the team name
+============================================== */
+.team h2 {
+    /* Add bottom margin to create space between the team name and the score below */
+    margin-bottom: 10px;
+    /* Set the team name font size to 1.5rem (24px) - larger than base but smaller than main title */
+    font-size: 2rem;
+}
+
+/* ==============================================
+   Score Display Styles
+   Purpose: Style the large score number within each team card
+   Makes the score highly visible and prominent (core scoreboard functionality)
+============================================== */
+.score {
+    /* Set a large font size (48px) for the score to make it the focal point of the team card */
+    font-size: 4rem;
+    /* Ensure the score is bold (redundant with body font weight but explicit for clarity) */
+    font-weight: bold;
+    /* Add vertical margin to space the score between the team name and the buttons */
+    margin: 40px 0;
+    /* Add a subtle text shadow to enhance readability of the large score number */
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+    /* Use a seven-segment display font (if available) for a classic scoreboard look (sans-serif fallback) */
+    font-family: 'Seven Segment', sans-serif;
+}
+
+/* ==============================================
+   Team Button Row Styles
+   Purpose: Style the container that holds the score increment buttons for each team
+   Controls the horizontal layout and spacing of the increment buttons
+============================================== */
+.button-row {
+    /* Enable Flexbox to position the increment buttons side by side */
+    display: flex;
+    /* Horizontally center the buttons within the button row */
+    justify-content: center;
+    /* Add consistent spacing (10px) between the buttons for better readability */
+    gap: 10px;
+}
+
+/* ==============================================
+   Increment Button Background Colors
+   Purpose: Assign unique background colors to each of the 3 increment buttons
+   Uses nth-child to target buttons in the button row without additional classes
+============================================== */
+/* Target the 1st button in the button row - light blue background */
+.button-row button:nth-child(1) {
+    background-color: #87CEEB;
+}
+
+/* Target the 2nd button in the button row - medium blue background */
+.button-row button:nth-child(2) {
+    background-color: #4682B4;
+}
+
+/* Target the 3rd button in the button row - dark blue (navy) background */
+.button-row button:nth-child(3) {
+    background-color: #424647;
+}
+
+/* ==============================================
+   Global Button Base Styles
+   Purpose: Set default styles for all buttons on the page
+   Ensures consistent appearance, sizing, and interactivity for buttons
+============================================== */
+button {
+    /* Set white text color for contrast against colored button backgrounds */
+    color: white;
+    /* Remove default browser button border */
+    border: none;
+    /* Add internal padding to make buttons large enough to click easily */
+    padding: 10px 15px;
+    /* Remove default button margin */
+    margin: 0;
+    /* Round button corners to match the team card styling (5px radius) */
+    border-radius: 5px;
+    /* Change cursor to pointer on hover to indicate the button is interactive */
+    cursor: pointer;
+    /* Set button font size to match the base font size (16px) */
+    font-size: 16px;
+    /* Add a subtle drop shadow to buttons for depth */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* ==============================================
+   Button Hover State Styles
+   Purpose: Add interactive effects when the user hovers over a button
+   Provides visual feedback to indicate the button is clickable
+============================================== */
+button:hover {
+    /* Increase the drop shadow size on hover for a "lifted" effect */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    /* Slightly scale the button up (5%) on hover for a subtle animation */
+    transform: scale(1.05);
+    /* Animate all property changes (shadow, scale) over 0.2 seconds with ease timing */
+    transition: all 0.2s ease;
+}
+
+/* ==============================================
+   Reset Button Styles
+   Purpose: Style the global reset button (resets both teams' scores)
+   Makes the reset button visually distinct (red) to indicate its destructive action
+============================================== */
+#reset-button {
+    /* Set a bright red background color to distinguish the reset button from increment buttons */
+    background-color: #e74c3c;
+    /* Add top margin to space the reset button below the team scorecards */
+    margin-top: 20px;
+}
+
+/* ==============================================
+   Reset Button Hover State
+   Purpose: Add hover effect for the reset button (darker red)
+   Provides additional visual feedback for the destructive reset action
+============================================== */
+#reset-button:hover {
+    /* Darken the red background on hover to indicate interaction */
+    background-color: #c0392b;
+}
+
+/* ==============================================
+   Footer Styles
+   Purpose: Style the page footer (contains copyright/attribution text)
+   Positions the footer at the bottom of the page with contrasting colors
+============================================== */
+footer {
+    /* Make the footer take up 100% of the page width */
+    width: 100%;
+    /* Set dark gray text color (matching page background) for the footer text */
+    color: #333333;
+    /* Set white background color for the footer to contrast with the page background */
+    background-color: white;
+    /* Add internal padding to space out the footer text */
+    padding: 10px;
+    /* Center-align the footer text */
+    text-align: center;
+}
